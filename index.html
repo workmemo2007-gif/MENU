@@ -52,28 +52,73 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 237, 213, 0.75);
     }
-    /* أزرار الأقسام الرئيسية: برتقالي مشع */
-    .btn-radiant-orange {
-      background: linear-gradient(135deg, #FF6A00 0%, #FF4D00 50%, #E03A00 100%);
-      box-shadow: 0 6px 18px -3px rgba(255, 85, 0, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(255, 166, 102, 0.65);
+
+    /* Liquid Glass - الزجاج المائي البرتقالي الشفاف فوق الصورة */
+    .liquid-glass-orange {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 115, 20, 0.56) 0%,
+        rgba(255, 77, 0, 0.44) 55%,
+        rgba(217, 56, 0, 0.60) 100%
+      );
+      backdrop-filter: blur(6px) saturate(165%);
+      -webkit-backdrop-filter: blur(6px) saturate(165%);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 6px rgba(180, 40, 0, 0.35);
     }
-    .btn-radiant-orange-active {
-      background: linear-gradient(135deg, #FF7B1A 0%, #FF4500 55%, #C93000 100%);
-      box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.28), 0 10px 24px -3px rgba(255, 77, 0, 0.68), inset 0 1px 2px rgba(255, 255, 255, 0.7);
-      border: 1px solid #FFFFFF;
+    .liquid-glass-orange-active {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 102, 0, 0.76) 0%,
+        rgba(255, 69, 0, 0.65) 55%,
+        rgba(195, 42, 0, 0.80) 100%
+      );
+      backdrop-filter: blur(8px) saturate(185%);
+      -webkit-backdrop-filter: blur(8px) saturate(185%);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 8px rgba(160, 30, 0, 0.45);
     }
-    /* أزرار الأقسام الثانوية: حبري مشع */
-    .btn-radiant-ink {
-      background: linear-gradient(135deg, #1E4E8C 0%, #0F2D59 55%, #091B38 100%);
-      box-shadow: 0 6px 18px -3px rgba(23, 69, 132, 0.48), inset 0 1px 1px rgba(147, 197, 253, 0.45);
-      border: 1px solid rgba(96, 165, 250, 0.5);
+
+    /* Liquid Glass - الزجاج المائي الكحلي الشفاف فوق الصورة */
+    .liquid-glass-navy {
+      background: linear-gradient(
+        135deg,
+        rgba(26, 75, 140, 0.58) 0%,
+        rgba(13, 39, 80, 0.50) 55%,
+        rgba(7, 23, 52, 0.68) 100%
+      );
+      backdrop-filter: blur(6px) saturate(165%);
+      -webkit-backdrop-filter: blur(6px) saturate(165%);
+      box-shadow:
+        inset 0 1.5px 2px rgba(191, 219, 254, 0.6),
+        inset 0 -2px 6px rgba(5, 18, 44, 0.45);
     }
-    .btn-radiant-ink-active {
-      background: linear-gradient(135deg, #2563EB 0%, #13386E 55%, #091B38 100%);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28), 0 10px 24px -3px rgba(29, 78, 216, 0.68), inset 0 1px 2px rgba(191, 219, 254, 0.75);
-      border: 1px solid #93C5FD;
+    .liquid-glass-navy-active {
+      background: linear-gradient(
+        135deg,
+        rgba(37, 99, 235, 0.72) 0%,
+        rgba(15, 45, 92, 0.68) 55%,
+        rgba(7, 23, 52, 0.82) 100%
+      );
+      backdrop-filter: blur(8px) saturate(185%);
+      -webkit-backdrop-filter: blur(8px) saturate(185%);
+      box-shadow:
+        inset 0 2px 3px rgba(219, 234, 254, 0.85),
+        inset 0 -2px 8px rgba(5, 18, 44, 0.55);
     }
+
+    /* لمعة السطح المائي العلوي */
+    .liquid-specular {
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.12) 38%,
+        rgba(255, 255, 255, 0) 42%
+      );
+    }
+
     .card-hover {
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
@@ -187,7 +232,7 @@
     </button>
   </div>
 
-  <!-- 1. Large Square Cover Image (Updated to GitHub IMG_3551.jpeg) with Slow Bottom Gradient Fade -->
+  <!-- 1. Large Square Cover Image with Slow Bottom Gradient Fade -->
   <section class="max-w-3xl mx-auto px-0 sm:px-4 pt-0 sm:pt-4">
     <div class="relative w-full aspect-square max-h-[430px] sm:max-h-[470px] sm:rounded-t-[2.25rem] overflow-hidden">
       <img
@@ -326,10 +371,10 @@
         </div>
       </div>
 
-      <!-- Categories Grid (Aligned Edges: Both Primary & Secondary span exact same full width) -->
+      <!-- Categories Grid (Images + Liquid Glass Overlay in Orange & Navy, Equal Edges) -->
       <div id="categoriesGridWrapper">
         <div class="pt-2 pb-4 space-y-4">
-          <!-- 1. اقسام رئيسية (برتقالي مشع - 3x2) -->
+          <!-- 1. اقسام رئيسية (صور + طبقة زجاج مائي برتقالي شفاف - 3x2) -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="inline-flex items-center gap-1.5 text-xs font-black text-[#FF4D00]">
@@ -342,11 +387,11 @@
             </div>
           </div>
 
-          <!-- 2. اقسام ثانوية (حبري مشع - 4 أعمدة متساوية النهايات مع الرئيسية) -->
+          <!-- 2. اقسام ثانوية (صور + طبقة زجاج مائي كحلي شفاف - 4 أعمدة متساوية النهايات) -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="inline-flex items-center gap-1.5 text-xs font-black text-[#0F2D59]">
-                <i data-lucide="layers" class="w-3.5 h-3.5 text-[#1E4E8C]"></i>
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-[#1A4B8C]"></i>
                 <span>أقسام ثانوية</span>
               </span>
             </div>
@@ -534,19 +579,99 @@
 
   <script>
     const CATEGORIES = [
-      // أقسام رئيسية (6 أزرار - برتقالي مشع - 3x2)
-      { id: 'pizza', group: 'popular', name: 'بيتزا', icon: 'pizza', subcats: [], desc: 'بيتزا لحم، دجاج، ببروني، وخضار (صغير، وسط، عائلي)' },
-      { id: 'burgers', group: 'popular', name: 'بركر', icon: 'sandwich', subcats: [], desc: 'بركر كلاسيك، البيت اللبناني، باربكيو، وسبايسي' },
-      { id: 'manqousha', group: 'popular', name: 'منقوش', icon: 'wheat', subcats: [], desc: 'مناقيش طازجة بالزعتر، الجبن، اللحم، والشاورما' },
-      { id: 'rizo', group: 'popular', name: 'ريزو', icon: 'soup', subcats: [], desc: 'ريزو كلاسيك وشاورما لحم ودجاج (بدون جبن / مع جبن)' },
-      { id: 'sandwich', group: 'popular', name: 'سندويج', icon: 'utensils-crossed', subcats: ['فرن', 'على الفحم'], desc: 'يتفرع إلى: سندويج فرن وسندويج على الفحم' },
-      { id: 'saj', group: 'popular', name: 'صاج', icon: 'flame', subcats: [], desc: 'صاج شاورما لحم، دجاج، فاهيتا، ومكسيكي' },
+      // أقسام رئيسية (صور + طبقة زجاج مائي برتقالي شفاف - 3x2)
+      {
+        id: 'pizza',
+        group: 'popular',
+        name: 'بيتزا',
+        icon: 'pizza',
+        subcats: [],
+        desc: 'بيتزا لحم، دجاج، ببروني، وخضار (صغير، وسط، عائلي)',
+        img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'burgers',
+        group: 'popular',
+        name: 'بركر',
+        icon: 'sandwich',
+        subcats: [],
+        desc: 'بركر كلاسيك، البيت اللبناني، باربكيو، وسبايسي',
+        img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'manqousha',
+        group: 'popular',
+        name: 'منقوش',
+        icon: 'wheat',
+        subcats: [],
+        desc: 'مناقيش طازجة بالزعتر، الجبن، اللحم، والشاورما',
+        img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'rizo',
+        group: 'popular',
+        name: 'ريزو',
+        icon: 'soup',
+        subcats: [],
+        desc: 'ريزو كلاسيك وشاورما لحم ودجاج (بدون جبن / مع جبن)',
+        img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'sandwich',
+        group: 'popular',
+        name: 'سندويج',
+        icon: 'utensils-crossed',
+        subcats: ['فرن', 'على الفحم'],
+        desc: 'يتفرع إلى: سندويج فرن وسندويج على الفحم',
+        img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'saj',
+        group: 'popular',
+        name: 'صاج',
+        icon: 'flame',
+        subcats: [],
+        desc: 'صاج شاورما لحم، دجاج، فاهيتا، ومكسيكي',
+        img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=500&q=80'
+      },
 
-      // أقسام ثانوية (4 أزرار - حبري مشع - 4 أعمدة متساوية النهايات مع الرئيسية)
-      { id: 'appetizers', group: 'secondary', name: 'مقبلات', icon: 'salad', subcats: [], desc: 'حمص، متبل، تبولة، فتوش، وبطاطا مقرمشة' },
-      { id: 'crispy', group: 'secondary', name: 'كرسبي', icon: 'drumstick', subcats: [], desc: 'قطع دجاج كرسبي ذهبية مقرمشة مع الصوصات' },
-      { id: 'zinger', group: 'secondary', name: 'زنجر', icon: 'zap', subcats: [], desc: 'ساندويش ووجبات زنجر سبايسي حارة' },
-      { id: 'addons', group: 'secondary', name: 'إضافات', icon: 'plus-circle', subcats: [], desc: 'ثومية، صوص سبايسي، مخللات، ومشروبات باردة' }
+      // أقسام ثانوية (صور + طبقة زجاج مائي كحلي شفاف - 4 أعمدة متساوية النهايات)
+      {
+        id: 'appetizers',
+        group: 'secondary',
+        name: 'مقبلات',
+        icon: 'salad',
+        subcats: [],
+        desc: 'حمص، متبل، تبولة، فتوش، وبطاطا مقرمشة',
+        img: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'crispy',
+        group: 'secondary',
+        name: 'كرسبي',
+        icon: 'drumstick',
+        subcats: [],
+        desc: 'قطع دجاج كرسبي ذهبية مقرمشة مع الصوصات',
+        img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'zinger',
+        group: 'secondary',
+        name: 'زنجر',
+        icon: 'zap',
+        subcats: [],
+        desc: 'ساندويش ووجبات زنجر سبايسي حارة',
+        img: 'https://images.unsplash.com/photo-1619250907537-27370309f3ce?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 'addons',
+        group: 'secondary',
+        name: 'إضافات',
+        icon: 'plus-circle',
+        subcats: [],
+        desc: 'ثومية، صوص سبايسي، مخللات، ومشروبات باردة',
+        img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80'
+      }
     ];
 
     const DISHES = [
@@ -667,7 +792,7 @@
       document.getElementById('categoriesSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Render Categories (Radiant Orange for Primary, Radiant Ink for Secondary, Aligned Edges)
+    // Render Categories (Food Photos + Transparent Orange & Navy Liquid Glass Overlay)
     function renderCategories() {
       const popularGrid = document.getElementById('popularCategoriesGrid');
       const secondaryGrid = document.getElementById('secondaryCategoriesGrid');
@@ -678,16 +803,32 @@
           <button
             type="button"
             onclick="selectCategory('${cat.id}')"
-            class="group relative h-14 sm:h-16 rounded-2xl overflow-hidden transition-all duration-200 flex items-center justify-center gap-2 px-2.5 sm:px-3.5 text-center ${
+            class="group relative h-14 sm:h-16 rounded-2xl overflow-hidden transition-all duration-300 flex items-center justify-center gap-2 px-2.5 sm:px-3.5 text-center ${
               isActive
-                ? 'btn-radiant-orange-active scale-[1.02]'
-                : 'btn-radiant-orange hover:brightness-110 hover:-translate-y-0.5'
+                ? 'ring-2 ring-[#FF4D00] ring-offset-2 shadow-[0_10px_24px_-4px_rgba(255,77,0,0.55)] scale-[1.02] border border-white'
+                : 'border border-orange-200/80 shadow-[0_6px_18px_-4px_rgba(255,85,0,0.35)] hover:-translate-y-0.5'
             }"
           >
-            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/20 backdrop-blur-sm text-white flex items-center justify-center shrink-0 shadow-inner">
-              <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
-            </span>
-            <span class="text-xs sm:text-sm font-black text-white drop-shadow-sm">${cat.name}</span>
+            <!-- صورة القسم في الخلفية -->
+            <img
+              src="${cat.img}"
+              alt="${cat.name}"
+              class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+            />
+            <!-- طبقة الزجاج المائي البرتقالي الشفاف (Liquid Glass) -->
+            <div class="absolute inset-0 transition-all duration-300 ${
+              isActive ? 'liquid-glass-orange-active' : 'liquid-glass-orange'
+            }"></div>
+            <!-- لمعة السطح المائي العلوي -->
+            <div class="absolute inset-0 liquid-specular pointer-events-none"></div>
+
+            <!-- المحتوى (أيقونة + اسم القسم) -->
+            <div class="relative z-10 flex items-center gap-1.5 sm:gap-2">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-white/25 backdrop-blur-md border border-white/40 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+              </span>
+              <span class="text-xs sm:text-sm font-black text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">${cat.name}</span>
+            </div>
           </button>
         `;
       }).join('');
@@ -698,16 +839,30 @@
           <button
             type="button"
             onclick="selectCategory('${cat.id}')"
-            class="group relative h-14 sm:h-16 rounded-2xl overflow-hidden transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 p-1.5 sm:px-3 text-center ${
+            class="group relative h-14 sm:h-16 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 p-1.5 sm:px-3 text-center ${
               isActive
-                ? 'btn-radiant-ink-active scale-[1.02]'
-                : 'btn-radiant-ink hover:brightness-115 hover:-translate-y-0.5'
+                ? 'ring-2 ring-[#1D4ED8] ring-offset-2 shadow-[0_10px_24px_-4px_rgba(29,78,216,0.55)] scale-[1.02] border border-blue-200'
+                : 'border border-blue-200/70 shadow-[0_6px_18px_-4px_rgba(15,45,89,0.38)] hover:-translate-y-0.5'
             }"
           >
-            <span class="w-6 h-6 rounded-lg bg-blue-300/20 backdrop-blur-sm text-blue-100 flex items-center justify-center shrink-0">
+            <!-- صورة القسم في الخلفية -->
+            <img
+              src="${cat.img}"
+              alt="${cat.name}"
+              class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+            />
+            <!-- طبقة الزجاج المائي الكحلي الشفاف (Liquid Glass) -->
+            <div class="absolute inset-0 transition-all duration-300 ${
+              isActive ? 'liquid-glass-navy-active' : 'liquid-glass-navy'
+            }"></div>
+            <!-- لمعة السطح المائي العلوي -->
+            <div class="absolute inset-0 liquid-specular pointer-events-none"></div>
+
+            <!-- المحتوى (أيقونة + اسم القسم) -->
+            <span class="relative z-10 w-6 h-6 rounded-lg bg-white/20 backdrop-blur-md border border-blue-200/40 text-white flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
             </span>
-            <span class="text-[11px] sm:text-xs font-black text-white leading-tight drop-shadow-sm">${cat.name}</span>
+            <span class="relative z-10 text-[11px] sm:text-xs font-black text-white leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">${cat.name}</span>
           </button>
         `;
       }).join('');
