@@ -52,6 +52,28 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 237, 213, 0.75);
     }
+    /* أزرار الأقسام الرئيسية: برتقالي مشع */
+    .btn-radiant-orange {
+      background: linear-gradient(135deg, #FF6A00 0%, #FF4D00 50%, #E03A00 100%);
+      box-shadow: 0 6px 18px -3px rgba(255, 85, 0, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 166, 102, 0.65);
+    }
+    .btn-radiant-orange-active {
+      background: linear-gradient(135deg, #FF7B1A 0%, #FF4500 55%, #C93000 100%);
+      box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.28), 0 10px 24px -3px rgba(255, 77, 0, 0.68), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      border: 1px solid #FFFFFF;
+    }
+    /* أزرار الأقسام الثانوية: حبري مشع */
+    .btn-radiant-ink {
+      background: linear-gradient(135deg, #1E4E8C 0%, #0F2D59 55%, #091B38 100%);
+      box-shadow: 0 6px 18px -3px rgba(23, 69, 132, 0.48), inset 0 1px 1px rgba(147, 197, 253, 0.45);
+      border: 1px solid rgba(96, 165, 250, 0.5);
+    }
+    .btn-radiant-ink-active {
+      background: linear-gradient(135deg, #2563EB 0%, #13386E 55%, #091B38 100%);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28), 0 10px 24px -3px rgba(29, 78, 216, 0.68), inset 0 1px 2px rgba(191, 219, 254, 0.75);
+      border: 1px solid #93C5FD;
+    }
     .card-hover {
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
@@ -165,11 +187,11 @@
     </button>
   </div>
 
-  <!-- 1. Large Square Cover Image with Slow Bottom Gradient Fade -->
+  <!-- 1. Large Square Cover Image (Updated to GitHub IMG_3551.jpeg) with Slow Bottom Gradient Fade -->
   <section class="max-w-3xl mx-auto px-0 sm:px-4 pt-0 sm:pt-4">
     <div class="relative w-full aspect-square max-h-[430px] sm:max-h-[470px] sm:rounded-t-[2.25rem] overflow-hidden">
       <img
-        src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=85"
+        src="https://raw.githubusercontent.com/workmemo2007-gif/MENU/55b72ec2380ab9917443f2c040ef05e886570661/IMG_3551.jpeg"
         alt="صورة غلاف مطعم البيت اللبناني"
         class="w-full h-full object-cover object-center scale-[1.01]"
       />
@@ -199,7 +221,7 @@
   <!-- 2. Transparent Glassmorphic Header Card -->
   <header id="mainHeader" class="max-w-5xl mx-auto px-4 -mt-32 sm:-mt-36 relative z-20">
     <div class="glass-header-card rounded-3xl p-4 sm:p-6">
-      <!-- Header Welcome Ribbon: Starts Large for 3s while header info is hidden, then shrinks cleanly -->
+      <!-- Header Welcome Ribbon -->
       <div id="headerWelcomeBanner" class="mb-0 rounded-2xl glass-welcome-box px-4 sm:px-6 py-7 sm:py-9 flex items-center justify-between gap-3 overflow-hidden transition-all duration-700 ease-out">
         <!-- Vertical Iraqi Flag Fabric (Right) -->
         <div id="iraqFlagBox" class="flag-fabric-right relative w-16 sm:w-20 h-28 sm:h-32 rounded-b-xl rounded-t-sm overflow-hidden shadow-lg border border-white/80 shrink-0 transition-all duration-700 ease-out" title="العلم العراقي">
@@ -234,7 +256,7 @@
         </div>
       </div>
 
-      <!-- Header Info Section: Hidden for 3s, then revealed smoothly -->
+      <!-- Header Info Section -->
       <div id="headerInfoSection" class="overflow-hidden transition-all duration-700 ease-out max-h-0 opacity-0">
         <div class="flex flex-col items-center text-center space-y-3 pt-3">
           <!-- Circular Logo Next to Restaurant Name -->
@@ -304,31 +326,31 @@
         </div>
       </div>
 
-      <!-- Categories Grid (Primary 3x2 Slim Rectangles + Secondary 4 Squares) -->
+      <!-- Categories Grid (Aligned Edges: Both Primary & Secondary span exact same full width) -->
       <div id="categoriesGridWrapper">
         <div class="pt-2 pb-4 space-y-4">
-          <!-- 1. اقسام اساسيه (6 slim rectangular cards in 3x2) -->
+          <!-- 1. اقسام رئيسية (برتقالي مشع - 3x2) -->
           <div>
-            <div class="flex items-center justify-between mb-2 px-1">
-              <span class="inline-flex items-center gap-1.5 text-xs font-black text-[#D93800]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-black text-[#FF4D00]">
                 <i data-lucide="flame" class="w-3.5 h-3.5 text-[#FF4D00]"></i>
-                <span>أقسام أساسية</span>
+                <span>أقسام رئيسية</span>
               </span>
             </div>
-            <div id="popularCategoriesGrid" class="grid grid-cols-3 gap-2">
+            <div id="popularCategoriesGrid" class="w-full grid grid-cols-3 gap-2.5">
               <!-- Rendered by JS -->
             </div>
           </div>
 
-          <!-- 2. اقسام ثانويه (4 small square cards side-by-side) -->
+          <!-- 2. اقسام ثانوية (حبري مشع - 4 أعمدة متساوية النهايات مع الرئيسية) -->
           <div>
-            <div class="flex items-center justify-between mb-2 px-1">
-              <span class="inline-flex items-center gap-1.5 text-xs font-black text-[#0F294A]">
-                <i data-lucide="layers" class="w-3.5 h-3.5 text-[#163A66]"></i>
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-black text-[#0F2D59]">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-[#1E4E8C]"></i>
                 <span>أقسام ثانوية</span>
               </span>
             </div>
-            <div id="secondaryCategoriesGrid" class="grid grid-cols-4 gap-2 max-w-xs sm:max-w-sm mx-auto">
+            <div id="secondaryCategoriesGrid" class="w-full grid grid-cols-4 gap-2.5">
               <!-- Rendered by JS -->
             </div>
           </div>
@@ -512,19 +534,19 @@
 
   <script>
     const CATEGORIES = [
-      // أقسام أساسية (6 slim rectangular cards - 3x2)
-      { id: 'pizza', group: 'popular', name: 'بيتزا', icon: 'pizza', subcats: [], desc: 'بيتزا لحم، دجاج، ببروني، وخضار (صغير، وسط، عائلي)', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80' },
-      { id: 'burgers', group: 'popular', name: 'بركر', icon: 'sandwich', subcats: [], desc: 'بركر كلاسيك، البيت اللبناني، باربكيو، وسبايسي', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80' },
-      { id: 'manqousha', group: 'popular', name: 'منقوش', icon: 'wheat', subcats: [], desc: 'مناقيش طازجة بالزعتر، الجبن، اللحم، والشاورما', img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80' },
-      { id: 'rizo', group: 'popular', name: 'ريزو', icon: 'soup', subcats: [], desc: 'ريزو كلاسيك وشاورما لحم ودجاج (بدون جبن / مع جبن)', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=400&q=80' },
-      { id: 'sandwich', group: 'popular', name: 'سندويج', icon: 'utensils-crossed', subcats: ['فرن', 'على الفحم'], desc: 'يتفرع إلى: سندويج فرن وسندويج على الفحم', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80' },
-      { id: 'saj', group: 'popular', name: 'صاج', icon: 'flame', subcats: [], desc: 'صاج شاورما لحم، دجاج، فاهيتا، ومكسيكي', img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80' },
+      // أقسام رئيسية (6 أزرار - برتقالي مشع - 3x2)
+      { id: 'pizza', group: 'popular', name: 'بيتزا', icon: 'pizza', subcats: [], desc: 'بيتزا لحم، دجاج، ببروني، وخضار (صغير، وسط، عائلي)' },
+      { id: 'burgers', group: 'popular', name: 'بركر', icon: 'sandwich', subcats: [], desc: 'بركر كلاسيك، البيت اللبناني، باربكيو، وسبايسي' },
+      { id: 'manqousha', group: 'popular', name: 'منقوش', icon: 'wheat', subcats: [], desc: 'مناقيش طازجة بالزعتر، الجبن، اللحم، والشاورما' },
+      { id: 'rizo', group: 'popular', name: 'ريزو', icon: 'soup', subcats: [], desc: 'ريزو كلاسيك وشاورما لحم ودجاج (بدون جبن / مع جبن)' },
+      { id: 'sandwich', group: 'popular', name: 'سندويج', icon: 'utensils-crossed', subcats: ['فرن', 'على الفحم'], desc: 'يتفرع إلى: سندويج فرن وسندويج على الفحم' },
+      { id: 'saj', group: 'popular', name: 'صاج', icon: 'flame', subcats: [], desc: 'صاج شاورما لحم، دجاج، فاهيتا، ومكسيكي' },
 
-      // أقسام ثانوية (4 small square cards side-by-side)
-      { id: 'appetizers', group: 'secondary', name: 'مقبلات', icon: 'salad', subcats: [], desc: 'حمص، متبل، تبولة، فتوش، وبطاطا مقرمشة', img: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=400&q=80' },
-      { id: 'crispy', group: 'secondary', name: 'كرسبي', icon: 'drumstick', subcats: [], desc: 'قطع دجاج كرسبي ذهبية مقرمشة مع الصوصات', img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400&q=80' },
-      { id: 'zinger', group: 'secondary', name: 'زنجر', icon: 'zap', subcats: [], desc: 'ساندويش ووجبات زنجر سبايسي حارة', img: 'https://images.unsplash.com/photo-1619250907537-27370309f3ce?auto=format&fit=crop&w=400&q=80' },
-      { id: 'addons', group: 'secondary', name: 'إضافات', icon: 'plus-circle', subcats: [], desc: 'ثومية، صوص سبايسي، مخللات، ومشروبات باردة', img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80' }
+      // أقسام ثانوية (4 أزرار - حبري مشع - 4 أعمدة متساوية النهايات مع الرئيسية)
+      { id: 'appetizers', group: 'secondary', name: 'مقبلات', icon: 'salad', subcats: [], desc: 'حمص، متبل، تبولة، فتوش، وبطاطا مقرمشة' },
+      { id: 'crispy', group: 'secondary', name: 'كرسبي', icon: 'drumstick', subcats: [], desc: 'قطع دجاج كرسبي ذهبية مقرمشة مع الصوصات' },
+      { id: 'zinger', group: 'secondary', name: 'زنجر', icon: 'zap', subcats: [], desc: 'ساندويش ووجبات زنجر سبايسي حارة' },
+      { id: 'addons', group: 'secondary', name: 'إضافات', icon: 'plus-circle', subcats: [], desc: 'ثومية، صوص سبايسي، مخللات، ومشروبات باردة' }
     ];
 
     const DISHES = [
@@ -645,7 +667,7 @@
       document.getElementById('categoriesSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Render Categories
+    // Render Categories (Radiant Orange for Primary, Radiant Ink for Secondary, Aligned Edges)
     function renderCategories() {
       const popularGrid = document.getElementById('popularCategoriesGrid');
       const secondaryGrid = document.getElementById('secondaryCategoriesGrid');
@@ -656,24 +678,16 @@
           <button
             type="button"
             onclick="selectCategory('${cat.id}')"
-            class="group relative h-14 sm:h-16 rounded-2xl overflow-hidden border transition-all duration-200 flex items-center justify-between px-2.5 sm:px-3.5 text-right ${
+            class="group relative h-14 sm:h-16 rounded-2xl overflow-hidden transition-all duration-200 flex items-center justify-center gap-2 px-2.5 sm:px-3.5 text-center ${
               isActive
-                ? 'border-[#FF4D00] ring-2 ring-[#FF4D00]/30 shadow-md scale-[1.02]'
-                : 'border-orange-100 hover:border-orange-300 shadow-sm'
+                ? 'btn-radiant-orange-active scale-[1.02]'
+                : 'btn-radiant-orange hover:brightness-110 hover:-translate-y-0.5'
             }"
           >
-            <img src="${cat.img}" alt="${cat.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-            <div class="absolute inset-0 ${
-              isActive
-                ? 'bg-gradient-to-l from-[#D93800]/92 via-[#FF4D00]/80 to-[#FF4D00]/55'
-                : 'bg-gradient-to-l from-[#181412]/85 via-[#181412]/65 to-[#181412]/35'
-            }"></div>
-            <div class="relative z-10 flex items-center gap-1.5 sm:gap-2">
-              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/20 backdrop-blur-md text-white flex items-center justify-center shrink-0">
-                <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
-              </span>
-              <span class="text-xs sm:text-sm font-black text-white drop-shadow-sm">${cat.name}</span>
-            </div>
+            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/20 backdrop-blur-sm text-white flex items-center justify-center shrink-0 shadow-inner">
+              <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-xs sm:text-sm font-black text-white drop-shadow-sm">${cat.name}</span>
           </button>
         `;
       }).join('');
@@ -684,22 +698,16 @@
           <button
             type="button"
             onclick="selectCategory('${cat.id}')"
-            class="group relative aspect-square rounded-2xl overflow-hidden border transition-all duration-200 flex flex-col items-center justify-center p-1.5 text-center ${
+            class="group relative h-14 sm:h-16 rounded-2xl overflow-hidden transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 p-1.5 sm:px-3 text-center ${
               isActive
-                ? 'border-[#163A66] ring-2 ring-[#163A66]/35 shadow-md scale-[1.03]'
-                : 'border-slate-200 hover:border-slate-400 shadow-sm'
+                ? 'btn-radiant-ink-active scale-[1.02]'
+                : 'btn-radiant-ink hover:brightness-115 hover:-translate-y-0.5'
             }"
           >
-            <img src="${cat.img}" alt="${cat.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-            <div class="absolute inset-0 ${
-              isActive
-                ? 'bg-gradient-to-t from-[#0F294A]/95 via-[#163A66]/80 to-[#163A66]/60'
-                : 'bg-gradient-to-t from-[#0F294A]/85 via-[#0F294A]/65 to-[#0F294A]/45'
-            }"></div>
-            <span class="relative z-10 w-6 h-6 rounded-lg bg-white/20 backdrop-blur-md text-white flex items-center justify-center mb-1">
+            <span class="w-6 h-6 rounded-lg bg-blue-300/20 backdrop-blur-sm text-blue-100 flex items-center justify-center shrink-0">
               <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
             </span>
-            <span class="relative z-10 text-[11px] sm:text-xs font-black text-white leading-tight">${cat.name}</span>
+            <span class="text-[11px] sm:text-xs font-black text-white leading-tight drop-shadow-sm">${cat.name}</span>
           </button>
         `;
       }).join('');
