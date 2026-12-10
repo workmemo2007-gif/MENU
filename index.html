@@ -187,7 +187,7 @@
       );
     }
 
-    /* تنسيقات كاروسيل بوكس المناسبات */
+    /* تنسيقات كاروسيل بوكس المناسبات (مُصححة بالكامل لمنع انكماش البطاقات في RTL) */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -197,6 +197,7 @@
     }
     .occasions-track {
       display: flex;
+      flex-direction: row;
       align-items: center;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
@@ -205,34 +206,50 @@
       padding-top: 2.25rem;
       padding-bottom: 1.5rem;
       gap: 1rem;
+      width: 100%;
+    }
+    .occasion-spacer {
+      flex: 0 0 calc(50vw - 140px);
+      width: calc(50vw - 140px);
+      height: 1px;
+      pointer-events: none;
     }
     .occasion-slide {
       scroll-snap-align: center;
       scroll-snap-stop: always;
-      flex: 0 0 74%;
-      max-width: 340px;
+      flex: 0 0 280px;
+      width: 280px;
+      min-width: 280px;
+      max-width: 280px;
       transition:
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.45s ease,
-        opacity 0.45s ease;
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.42s ease,
+        border-color 0.42s ease;
       transform: translateY(14px) scale(0.91);
     }
     @media (min-width: 640px) {
+      .occasion-spacer {
+        flex: 0 0 calc(50% - 160px);
+        width: calc(50% - 160px);
+      }
       .occasion-slide {
-        flex: 0 0 46%;
-        max-width: 360px;
+        flex: 0 0 320px;
+        width: 320px;
+        min-width: 320px;
+        max-width: 320px;
       }
     }
-    /* الصورة المختارة تنبثق إلى الأعلى وتبرز بوضوح */
+    /* الصورة المختارة تنبثق إلى الأعلى وتبرز بإطار برتقالي */
     .occasion-slide.is-active {
       transform: translateY(-18px) scale(1.03);
       z-index: 20;
+      border-color: rgba(255, 77, 0, 0.45);
+      box-shadow: 0 22px 42px -12px rgba(255, 77, 0, 0.24), 0 8px 20px -6px rgba(24, 20, 18, 0.1);
     }
     /* تأثير سواد خفيف على الصور غير المختارة في اليمين واليسار */
     .occasion-dim-overlay {
-      background: rgba(14, 11, 10, 0.42);
-      backdrop-filter: blur(0.5px);
-      transition: opacity 0.45s ease;
+      background: rgba(18, 14, 12, 0.32);
+      transition: opacity 0.42s ease;
       opacity: 1;
     }
     .occasion-slide.is-active .occasion-dim-overlay {
@@ -501,59 +518,50 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- واجهة الهبوط المنفصلة: بوكس المناسبات (Occasions Landing) -->
+  <!-- واجهة الهبوط المنفصلة: بوكس المناسبات (بيضاء مطابقة لتصميم الموقع) -->
   <!-- ========================================================= -->
-  <div id="occasionsLandingView" class="fixed inset-0 z-50 hidden flex-col bg-[#120E0C]/95 backdrop-blur-2xl text-white overflow-y-auto">
-    <!-- Top Navigation Bar -->
-    <div class="sticky top-0 z-30 bg-[#120E0C]/80 backdrop-blur-xl border-b border-white/10">
-      <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+  <div id="occasionsLandingView" class="fixed inset-0 z-50 hidden flex-col bg-white text-[#181412] overflow-y-auto">
+    <!-- شريط علوي مصغّر بأطراف منحنية مطابق لهوية الموقع -->
+    <div class="sticky top-0 z-30 pt-2.5 px-3 sm:px-4 bg-gradient-to-b from-white via-white/95 to-transparent">
+      <div class="max-w-3xl mx-auto bg-white/90 backdrop-blur-xl border border-orange-100/90 shadow-md shadow-orange-500/5 rounded-2xl px-3 h-12 flex items-center justify-between gap-2">
         <button
           id="closeOccasionsBtn"
           type="button"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold text-white transition"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFF6F0] hover:bg-orange-100/80 border border-orange-200/70 text-[11px] font-extrabold text-[#D93800] transition shrink-0"
         >
-          <i data-lucide="arrow-right" class="w-4 h-4 text-[#FF6A1A]"></i>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#FF4D00]"></i>
           <span>العودة للمنيو</span>
         </button>
 
-        <div class="text-center">
-          <div class="inline-flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
-            <h2 class="text-base sm:text-lg font-black tracking-tight text-white">بوكس المناسبات</h2>
-          </div>
-          <p class="text-[10px] text-stone-400 font-semibold">اسحب يميناً أو يساراً لاختيار البوكس المناسب</p>
+        <div class="flex items-center gap-1.5">
+          <span class="w-6 h-6 rounded-lg spicy-gradient text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+          </span>
+          <h2 class="text-sm sm:text-base font-black tracking-tight text-[#181412]">بوكس المناسبات</h2>
         </div>
 
         <button
           id="occasionsOpenCartBtn"
           type="button"
-          class="relative p-2.5 rounded-xl bg-white/10 hover:bg-[#FF4D00] border border-white/15 text-white transition"
+          class="relative w-8 h-8 rounded-xl bg-[#FAF8F6] hover:bg-[#FF4D00] border border-stone-200/80 text-[#181412] hover:text-white flex items-center justify-center transition shrink-0"
           title="سلة الطلبات"
         >
-          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-          <span id="occasionsCartBadge" class="hidden absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-[#FF4D00] text-white text-[10px] font-black flex items-center justify-center ring-2 ring-[#120E0C]">0</span>
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+          <span id="occasionsCartBadge" class="hidden absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-[#FF4D00] text-white text-[9px] font-black flex items-center justify-center ring-2 ring-white">0</span>
         </button>
       </div>
     </div>
 
-    <!-- Center Carousel Area -->
-    <div class="flex-1 flex flex-col justify-center max-w-5xl w-full mx-auto py-4 sm:py-6">
-      <!-- Intro Badge -->
-      <div class="text-center px-4 mb-1">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
-          <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-          <span>تشكيلة البيت اللبناني الخاصة للعزائم والاحتفالات</span>
-        </span>
-      </div>
-
-      <!-- Carousel Container + Right/Left Navigation Buttons -->
+    <!-- منطقة الكارتات في المنتصف -->
+    <div class="flex-1 flex flex-col justify-center max-w-5xl w-full mx-auto py-4">
+      <!-- حاوية الكاروسيل + أزرار التنقل يمين ويسار -->
       <div class="relative w-full">
         <!-- زر التنقل لليمين (السابق) -->
         <button
           id="occPrevBtn"
           type="button"
           aria-label="البوكس السابق"
-          class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-[#FF4D00] backdrop-blur-md border border-white/25 text-white shadow-xl absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-30 transition"
+          class="flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-[#FF4D00] backdrop-blur-md border border-orange-200/80 text-[#181412] hover:text-white shadow-lg absolute right-2.5 sm:right-6 top-1/2 -translate-y-1/2 z-30 transition"
         >
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
@@ -568,19 +576,15 @@
           id="occNextBtn"
           type="button"
           aria-label="البوكس التالي"
-          class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-[#FF4D00] backdrop-blur-md border border-white/25 text-white shadow-xl absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-30 transition"
+          class="flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-[#FF4D00] backdrop-blur-md border border-orange-200/80 text-[#181412] hover:text-white shadow-lg absolute left-2.5 sm:left-6 top-1/2 -translate-y-1/2 z-30 transition"
         >
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Pagination Dots & Active Box Details -->
-      <div class="px-4 mt-2 flex flex-col items-center space-y-3">
+      <!-- نقاط المؤشر السفلية -->
+      <div class="px-4 mt-2 flex items-center justify-center">
         <div id="occasionsDots" class="flex items-center justify-center gap-2"></div>
-
-        <div id="activeOccasionDetails" class="max-w-md w-full rounded-2xl bg-white/5 border border-white/10 p-4 text-center backdrop-blur-md">
-          <!-- Updated dynamically on slide change -->
-        </div>
       </div>
     </div>
   </div>
@@ -846,7 +850,6 @@
         emoji: '👑',
         badge: 'الأكثر طلباً للعزائم',
         serves: 'يكفي 6 - 8 أشخاص',
-        desc: 'تشكيلة فاخرة من مشاوي الفحم (كباب، شيش طاووق، تكا) مع 6 قطع صاج شاورما، مقبلات لبنانية متنوعة وصوصات.',
         img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
       },
       {
@@ -856,7 +859,6 @@
         emoji: '🔥',
         badge: 'تشكيلة سبايسي',
         serves: 'يكفي 4 - 6 أشخاص',
-        desc: '2 بيتزا وسط من اختيارك + 4 ميني بركر لحم ودجاج + 8 قطع كرسبي مقرمش + بطاطا وصوص الشيدر والسبايسي.',
         img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80'
       },
       {
@@ -866,7 +868,6 @@
         emoji: '🫓',
         badge: 'طازج من الفرن',
         serves: 'يكفي 5 - 7 أشخاص',
-        desc: '16 قطعة مناقيش مشكلة (زعتر، عكاوي، محمرة، لحم بعجين، شاورما) مع صحن زيتون وخضار طازجة.',
         img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80'
       },
       {
@@ -876,7 +877,6 @@
         emoji: '🥙',
         badge: 'مناسب للسهرات',
         serves: 'يكفي 4 - 5 أشخاص',
-        desc: '8 رول صاج شاورما لحم ودجاج مقطع + حمص باللحمة + تبولة + فتوش + بطاطا متبلة وثومية.',
         img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=80'
       },
       {
@@ -886,7 +886,6 @@
         emoji: '✨',
         badge: 'باقة VIP متكاملة',
         serves: 'يكفي 10 - 12 شخص',
-        desc: 'صينية مشاوي عائلية كاملة + 2 بيتزا عائلية + 10 ساندويش فرن وفحم + تشكيلة مقبلات كاملة ومشروبات باردة.',
         img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
       }
     ];
@@ -967,7 +966,7 @@
     });
 
     // =========================================================
-    // منطق واجهة الهبوط المنفصلة: بوكس المناسبات
+    // منطق واجهة الهبوط المنفصلة: بوكس المناسبات (مُصحح لـ RTL والآيفون)
     // =========================================================
     function initOccasionsLanding() {
       const landingView = document.getElementById('occasionsLandingView');
@@ -984,10 +983,10 @@
         landingView.classList.remove('hidden');
         landingView.classList.add('flex');
         document.body.style.overflow = 'hidden';
-        setTimeout(() => {
+        requestAnimationFrame(() => {
           scrollToOccasionSlide(activeOccasionIndex, false);
           updateActiveOccasionVisuals(activeOccasionIndex);
-        }, 40);
+        });
       });
 
       closeBtn.addEventListener('click', () => {
@@ -1002,7 +1001,7 @@
         cartModal.classList.add('flex');
       });
 
-      // التنقل المفرد يمين ويسار
+      // التنقل المفرد يمين (السابق) ويسار (التالي)
       prevBtn.addEventListener('click', () => {
         const target = Math.max(0, activeOccasionIndex - 1);
         scrollToOccasionSlide(target, true);
@@ -1013,7 +1012,7 @@
         scrollToOccasionSlide(target, true);
       });
 
-      // تحديث البطاقة المختارة تلقائياً عند السحب يميناً أو يساراً
+      // تحديث البطاقة المختارة تلقائياً عند السحب يميناً أو يساراً بناءً على مركز الشاشة الفعلي
       let scrollRaf = null;
       track.addEventListener('scroll', () => {
         if (scrollRaf) cancelAnimationFrame(scrollRaf);
@@ -1040,33 +1039,18 @@
             updateActiveOccasionVisuals(activeOccasionIndex);
           }
         });
-      });
-
-      window.addEventListener('resize', () => {
-        if (!landingView.classList.contains('hidden')) {
-          setTrackEdgePadding();
-          scrollToOccasionSlide(activeOccasionIndex, false);
-        }
-      });
-    }
-
-    function setTrackEdgePadding() {
-      const track = document.getElementById('occasionsCarouselTrack');
-      const firstSlide = track.querySelector('.occasion-slide');
-      if (!track || !firstSlide) return;
-      const sidePad = Math.max(16, (track.clientWidth - firstSlide.offsetWidth) / 2);
-      track.style.paddingInline = `${sidePad}px`;
+      }, { passive: true });
     }
 
     function renderOccasionSlides() {
       const track = document.getElementById('occasionsCarouselTrack');
       const dotsContainer = document.getElementById('occasionsDots');
 
-      track.innerHTML = OCCASION_BOXES.map((box, idx) => `
+      const cardsHTML = OCCASION_BOXES.map((box, idx) => `
         <div
           data-occ-index="${idx}"
           onclick="scrollToOccasionSlide(${idx}, true)"
-          class="occasion-slide relative rounded-3xl overflow-hidden bg-[#1D1613] border border-white/15 shadow-2xl cursor-pointer select-none ${idx === 0 ? 'is-active' : ''}"
+          class="occasion-slide relative rounded-3xl overflow-hidden bg-white border border-orange-100 shadow-lg cursor-pointer select-none ${idx === 0 ? 'is-active' : ''}"
         >
           <!-- صورة البوكس -->
           <div class="relative h-64 sm:h-72 w-full overflow-hidden">
@@ -1075,7 +1059,7 @@
               alt="${box.name}"
               class="w-full h-full object-cover object-center"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#181210] via-black/20 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#181210]/85 via-black/15 to-transparent"></div>
 
             <!-- شارة البوكس -->
             <div class="absolute top-3 right-3 flex items-center gap-1.5">
@@ -1087,25 +1071,25 @@
             <!-- السعر وعدد الأشخاص -->
             <div class="absolute bottom-3 inset-x-3 flex items-end justify-between gap-2">
               <div class="text-right">
-                <span class="inline-block text-[10px] font-bold text-amber-300 bg-black/50 backdrop-blur-md px-2 py-0.5 rounded-md mb-1">
+                <span class="inline-block text-[10px] font-bold text-amber-200 bg-black/50 backdrop-blur-md px-2 py-0.5 rounded-md mb-1">
                   ${box.serves}
                 </span>
                 <h3 class="text-base sm:text-lg font-black text-white leading-snug drop-shadow">
                   ${box.name}
                 </h3>
               </div>
-              <span class="px-2.5 py-1 rounded-xl bg-white/95 text-[#181412] text-xs sm:text-sm font-black shrink-0 shadow">
+              <span class="px-2.5 py-1 rounded-xl bg-white text-[#181412] text-xs sm:text-sm font-black shrink-0 shadow">
                 ${formatIQD(box.price)}
               </span>
             </div>
           </div>
 
           <!-- زر اسفل كل صورة: أضف إلى القائمة -->
-          <div class="p-3.5 bg-[#1B1411] border-t border-white/10">
+          <div class="p-3.5 bg-[#FAF8F6] border-t border-orange-100/80">
             <button
               type="button"
               onclick="event.stopPropagation(); addOccasionBoxToCart('${box.id}')"
-              class="w-full spicy-gradient hover:opacity-95 active:scale-[0.98] text-white py-2.5 px-4 rounded-xl text-xs sm:text-sm font-black shadow-lg flex items-center justify-center gap-2 transition"
+              class="w-full spicy-gradient hover:opacity-95 active:scale-[0.98] text-white py-2.5 px-4 rounded-xl text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 transition"
             >
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
               <span>أضف إلى القائمة</span>
@@ -1117,17 +1101,23 @@
         </div>
       `).join('');
 
+      // إضافة فواصل ثابتة في البداية والنهاية لتوسيط البطاقة الأولى والأخيرة بدقة دون التأثير على عرض الكارتات
+      track.innerHTML = `
+        <div class="occasion-spacer" aria-hidden="true"></div>
+        ${cardsHTML}
+        <div class="occasion-spacer" aria-hidden="true"></div>
+      `;
+
       dotsContainer.innerHTML = OCCASION_BOXES.map((_, idx) => `
         <button
           type="button"
           aria-label="الانتقال إلى بوكس ${idx + 1}"
           onclick="scrollToOccasionSlide(${idx}, true)"
-          class="occ-dot h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-7 bg-[#FF4D00]' : 'w-2 bg-white/30 hover:bg-white/60'}"
+          class="occ-dot h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-7 bg-[#FF4D00]' : 'w-2 bg-stone-300 hover:bg-stone-400'}"
         ></button>
       `).join('');
 
       lucide.createIcons();
-      setTrackEdgePadding();
       updateActiveOccasionVisuals(0);
     }
 
@@ -1137,10 +1127,15 @@
       const targetSlide = slides[index];
       if (!targetSlide) return;
 
-      setTrackEdgePadding();
-      const targetLeft = targetSlide.offsetLeft - (track.clientWidth - targetSlide.offsetWidth) / 2;
-      track.scrollTo({
-        left: targetLeft,
+      // حساب الإزاحة النسبية بناءً على getBoundingClientRect لتفادي اختلافات RTL بين Safari و Chrome
+      const trackRect = track.getBoundingClientRect();
+      const slideRect = targetSlide.getBoundingClientRect();
+      const trackCenter = trackRect.left + trackRect.width / 2;
+      const slideCenter = slideRect.left + slideRect.width / 2;
+      const delta = slideCenter - trackCenter;
+
+      track.scrollBy({
+        left: delta,
         behavior: smooth ? 'smooth' : 'auto'
       });
 
@@ -1151,7 +1146,6 @@
     function updateActiveOccasionVisuals(activeIdx) {
       const slides = document.querySelectorAll('#occasionsCarouselTrack .occasion-slide');
       const dots = document.querySelectorAll('#occasionsDots .occ-dot');
-      const detailsBox = document.getElementById('activeOccasionDetails');
       const prevBtn = document.getElementById('occPrevBtn');
       const nextBtn = document.getElementById('occNextBtn');
 
@@ -1166,22 +1160,11 @@
       dots.forEach((dot, idx) => {
         dot.className = idx === activeIdx
           ? 'occ-dot h-2 w-7 rounded-full bg-[#FF4D00] transition-all duration-300'
-          : 'occ-dot h-2 w-2 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300';
+          : 'occ-dot h-2 w-2 rounded-full bg-stone-300 hover:bg-stone-400 transition-all duration-300';
       });
 
       if (prevBtn) prevBtn.style.opacity = activeIdx === 0 ? '0.35' : '1';
       if (nextBtn) nextBtn.style.opacity = activeIdx === OCCASION_BOXES.length - 1 ? '0.35' : '1';
-
-      const currentBox = OCCASION_BOXES[activeIdx];
-      if (currentBox && detailsBox) {
-        detailsBox.innerHTML = `
-          <div class="flex items-center justify-center gap-2 text-amber-300 text-xs font-extrabold mb-1">
-            <span>${currentBox.emoji}</span>
-            <span>محتويات ${currentBox.name}</span>
-          </div>
-          <p class="text-xs text-stone-300 leading-relaxed">${currentBox.desc}</p>
-        `;
-      }
     }
 
     function addOccasionBoxToCart(boxId) {
