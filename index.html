@@ -6,6 +6,7 @@
   <title>البيت اللبناني | المنيو الإلكتروني</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -724,171 +725,139 @@
   </div>
 
   <script>
-    const CATEGORIES = [
-      {
-        id: 'pizza',
-        group: 'popular',
-        name: 'بيتزا',
-        icon: 'pizza',
-        subcats: [],
-        desc: 'بيتزا لحم، دجاج، ببروني، وخضار (صغير، وسط، عائلي)',
-        img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'burgers',
-        group: 'popular',
-        name: 'بركر',
-        icon: 'sandwich',
-        subcats: [],
-        desc: 'بركر كلاسيك، البيت اللبناني، باربكيو، وسبايسي',
-        img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'manqousha',
-        group: 'popular',
-        name: 'منقوش',
-        icon: 'wheat',
-        subcats: [],
-        desc: 'مناقيش طازجة بالزعتر، الجبن، اللحم، والشاورما',
-        img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'rizo',
-        group: 'popular',
-        name: 'ريزو',
-        icon: 'soup',
-        subcats: [],
-        desc: 'ريزو كلاسيك وشاورما لحم ودجاج (بدون جبن / مع جبن)',
-        img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'sandwich',
-        group: 'popular',
-        name: 'سندويج',
-        icon: 'utensils-crossed',
-        subcats: ['فرن', 'على الفحم'],
-        desc: 'يتفرع إلى: سندويج فرن وسندويج على الفحم',
-        img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'saj',
-        group: 'popular',
-        name: 'صاج',
-        icon: 'flame',
-        subcats: [],
-        desc: 'صاج شاورما لحم، دجاج، فاهيتا، ومكسيكي',
-        img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'appetizers',
-        group: 'secondary',
-        name: 'مقبلات',
-        icon: 'salad',
-        subcats: [],
-        desc: 'حمص، متبل، تبولة، فتوش، وبطاطا مقرمشة',
-        img: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'crispy',
-        group: 'secondary',
-        name: 'كرسبي',
-        icon: 'drumstick',
-        subcats: [],
-        desc: 'قطع دجاج كرسبي ذهبية مقرمشة مع الصوصات',
-        img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'zinger',
-        group: 'secondary',
-        name: 'زنجر',
-        icon: 'zap',
-        subcats: [],
-        desc: 'ساندويش ووجبات زنجر سبايسي حارة',
-        img: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80'
-      },
-      {
-        id: 'addons',
-        group: 'secondary',
-        name: 'إضافات',
-        icon: 'plus-circle',
-        subcats: [],
-        desc: 'ثومية، صوص سبايسي، مخللات، ومشروبات باردة',
-        img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80'
-      }
-    ];
+    /* =========================================================
+       الاتصال بقاعدة البيانات (Supabase) — المنيو يُقرأ مباشرة من لوحة الإدارة
+       ========================================================= */
+    const SUPABASE_URL = 'https://scexnrnwtfntjlnlsmof.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNjZXhucm53dGZudGpsbmxzbW9mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMjYzMTEsImV4cCI6MjExMjYwMjMxMX0.bhDhAABb4U84z2xSKWFnDOQMwC1Hxjhyy5MuLYhcCMk';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const DISHES = [
-      { id: 1, category: 'pizza', name: 'بيتزا البيت اللبناني الخاصة', price: 12000, emoji: '🍕', badge: 'الأكثر طلباً', desc: 'عجينة إيطالية هشة مع شاورما الدجاج المتبلة، جبن موزاريلا فاخر، فلفل ملون وصوص سبايسي.' },
-      { id: 2, category: 'pizza', name: 'بيتزا ببروني سبايسي', price: 11000, emoji: '🍕', badge: 'حار 🔥', desc: 'شرائح ببروني بقري مدخن مع هالبينو طازج وصلصة طماطم غنية بالأعشاب.' },
-      { id: 3, category: 'pizza', name: 'بيتزا لحم بالعجين والجبن', price: 13000, emoji: '🍕', badge: '', desc: 'لحم مفروم متبل على الطريقة اللبنانية مع طبقة غنية من الموزاريلا.' },
-      { id: 4, category: 'burgers', name: 'بركر البيت اللبناني دبل', price: 9500, emoji: '🍔', badge: 'توصية الشيف', desc: 'شريحتان من لحم الواغيو المشوي على الفحم، جبن شيدر ذائب، وصوص البيت المدخن.' },
-      { id: 5, category: 'burgers', name: 'بركر دجاج كرسبي سبايسي', price: 8000, emoji: '🍔', badge: 'حار 🔥', desc: 'صدر دجاج مقرمش متبل بالتوابل الحارة مع خس آيسبيرغ ومايونيز الثوم.' },
-      { id: 6, category: 'manqousha', name: 'منقوشة زعتر وجبن عكاوي', price: 4000, emoji: '🫓', badge: 'طازج من الفرن', desc: 'زعتر بلدي فاخر بزيت الزيتون البكر مع جبن عكاوي لبناني أصلي.' },
-      { id: 7, category: 'manqousha', name: 'منقوشة شاورما بالجبن', price: 6500, emoji: '🫓', badge: 'الأكثر طلباً', desc: 'شاورما دجاج مشوية محشوة داخل عجينة المناقيش الطازجة مع موزاريلا وثومية.' },
-      { id: 8, category: 'rizo', name: 'ريزو البيت اللبناني مع الجبن', price: 7500, emoji: '🍛', badge: 'الأكثر طلباً', desc: 'أرز مبهر بالخلطة السرية مع قطع دجاج مقرمشة، صوص باربكيو مدخن وجبن شيدر سائل.' },
-      { id: 9, category: 'rizo', name: 'ريزو شاورما لحم', price: 8500, emoji: '🍛', badge: '', desc: 'أرز ريزو ذهبي تعلوه شرائح شاورما اللحم الطرية مع صوص الطحينة والسبايسي.' },
-      { id: 10, category: 'sandwich', subcat: 'على الفحم', name: 'سندويج شيش طاووق على الفحم', price: 5500, emoji: '🍢', badge: 'مشوي عالفحم', desc: 'قطع صدر دجاج متبلة باللبن والثوم مشوية على الفحم مع مخلل وثومية.' },
-      { id: 11, category: 'sandwich', subcat: 'على الفحم', name: 'سندويج كباب لبناني على الفحم', price: 6000, emoji: '🥙', badge: 'الأكثر طلباً', desc: 'كباب لحم غنم مشوي على الفحم مع بقدونس، سماق، طماطم مشوية وطحينة.' },
-      { id: 12, category: 'sandwich', subcat: 'فرن', name: 'سندويج فاهيتا دجاج بالفرن', price: 6500, emoji: '🥖', badge: '', desc: 'شرائح دجاج مع فلفل ملون، ذرة، صوص أفوكادو وجبن ذائب في صمون فرن مقرمش.' },
-      { id: 13, category: 'sandwich', subcat: 'فرن', name: 'سندويج ستيك لحم بالجبن (فرن)', price: 7500, emoji: '🥖', badge: 'فاخر', desc: 'شرائح فيليه لحم بقري مع بصل مكرمل، فطر طازج وجبن موزاريلا.' },
-      { id: 14, category: 'saj', name: 'صاج شاورما دجاج إكسترا', price: 5000, emoji: '🌯', badge: 'الأكثر طلباً', desc: 'خبز صاج رقيق محمص ومقرمش محشو بشاورما الدجاج، ثومية، مخلل وبطاطا.' },
-      { id: 15, category: 'saj', name: 'صاج مكسيكي حار', price: 6000, emoji: '🌯', badge: 'حار 🔥', desc: 'دجاج متبل بالبهارات المكسيكية، فلفل حار، ذرة، جبن وصوص سبايسي.' },
-      { id: 16, category: 'appetizers', name: 'حمص بيروتي باللحمة والصنوبر', price: 5500, emoji: '🥗', badge: '', desc: 'حمص ناعم بزيت الزيتون تعلوه قطع لحم مقلية وصنوبر محمص.' },
-      { id: 17, category: 'appetizers', name: 'تبولة لبنانية أصلية', price: 4000, emoji: '🥗', badge: '', desc: 'بقدونس مفروم ناعماً مع برغل، طماطم، نعناع طازج وعصير ليمون طبيعي.' },
-      { id: 18, category: 'crispy', name: 'وجبة كرسبي 5 قطع عائلية', price: 9000, emoji: '🍗', badge: 'مقرمش', desc: '5 قطع دجاج فيليه مقرمش تقدم مع بطاطا، كول سلو، ثومية وخبز.' },
-      { id: 19, category: 'zinger', name: 'ساندويش زنجر سبايسي سوبريم', price: 6500, emoji: '🌶️', badge: 'حار 🔥', desc: 'صدر دجاج زنجر حار مقرمش مع شريحة ديك رومي مدخن، جبن شيدر وصوص خاص.' },
-      { id: 20, category: 'addons', name: 'علبة صوص البيت السبايسي', price: 1500, emoji: '🥣', badge: '', desc: 'خلطة الصوص البرتقالي الحار السرية المحضرة يومياً.' },
-      { id: 21, category: 'addons', name: 'مشروب غازي بارد', price: 1000, emoji: '🥤', badge: '', desc: 'بيبسي، سفن أب، أو ميرندا مثلج.' }
-    ];
+    const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A1A"/><stop offset="1" stop-color="#D93800"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/></svg>');
 
-    // بيانات بوكسات المناسبات
-    const OCCASION_BOXES = [
-      {
-        id: 'occ-1',
-        name: 'بوكس الوليمة الملكي',
-        price: 45000,
-        emoji: '👑',
-        badge: 'الأكثر طلباً للعزائم',
-        serves: 'يكفي 6 - 8 أشخاص',
-        img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 'occ-2',
-        name: 'بوكس جمعة الأصدقاء (مكس)',
-        price: 32000,
-        emoji: '🔥',
-        badge: 'تشكيلة سبايسي',
-        serves: 'يكفي 4 - 6 أشخاص',
-        img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 'occ-3',
-        name: 'بوكس فطور وضيافة المناقيش',
-        price: 22000,
-        emoji: '🫓',
-        badge: 'طازج من الفرن',
-        serves: 'يكفي 5 - 7 أشخاص',
-        img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 'occ-4',
-        name: 'بوكس السهرة والمقبلات',
-        price: 26000,
-        emoji: '🥙',
-        badge: 'مناسب للسهرات',
-        serves: 'يكفي 4 - 5 أشخاص',
-        img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 'occ-5',
-        name: 'بوكس VIP للمناسبات الكبرى',
-        price: 68000,
-        emoji: '✨',
-        badge: 'باقة VIP متكاملة',
-        serves: 'يكفي 10 - 12 شخص',
-        img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+    // بيانات المنيو (تُملأ من قاعدة البيانات)
+    let CATEGORIES = [];
+    let DISHES = [];
+    let OCCASION_BOXES = [];
+
+    // تهريب النصوص القادمة من قاعدة البيانات قبل إدراجها في HTML
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // رابط صورة آمن (http/https/data:image فقط) وإلا الصورة الافتراضية
+    const safeImg = (u) => (typeof u === 'string' && /^(https?:\/\/|data:image\/)/i.test(u.trim())) ? esc(u.trim()) : FALLBACK_IMG;
+    const safeIcon = (n) => (typeof n === 'string' && /^[a-z0-9-]+$/i.test(n)) ? n : 'utensils';
+
+    async function fetchMenu() {
+      const [c, s, m, o] = await Promise.all([
+        sb.from('categories').select('*').order('sort_order'),
+        sb.from('subcategories').select('*').order('sort_order'),
+        sb.from('menu_items').select('*').order('sort_order'),
+        sb.from('occasion_boxes').select('*').order('sort_order')
+      ]);
+      const bad = [c, s, m, o].find(r => r.error);
+      if (bad) throw bad.error;
+
+      const subName = new Map(s.data.map(x => [x.id, x.name]));
+      const subsByCat = new Map();
+      s.data.forEach(x => {
+        if (!subsByCat.has(x.category_id)) subsByCat.set(x.category_id, []);
+        subsByCat.get(x.category_id).push(x.name);
+      });
+
+      return {
+        categories: c.data.map(x => ({
+          id: String(x.id),
+          group: x.group_type === 'secondary' ? 'secondary' : 'popular',
+          name: x.name || '',
+          icon: safeIcon(x.icon),
+          subcats: subsByCat.get(x.id) || [],
+          desc: x.description || '',
+          img: safeImg(x.image_url)
+        })),
+        // الأطباق المتوقفة أو التي نفدت كميتها لا تظهر للزبائن
+        dishes: m.data.filter(x => x.is_available && x.stock > 0).map(x => ({
+          id: x.id,
+          category: String(x.category_id),
+          subcat: x.subcategory_id ? (subName.get(x.subcategory_id) || '') : '',
+          name: x.name || '',
+          price: Number(x.price) || 0,
+          emoji: x.emoji || '🍽️',
+          badge: x.badge || '',
+          desc: x.description || ''
+        })),
+        boxes: o.data.filter(x => x.is_available).map(x => ({
+          id: 'occ-' + x.id,
+          name: x.name || '',
+          price: Number(x.price) || 0,
+          emoji: x.emoji || '🎁',
+          badge: x.badge || '',
+          serves: x.serves || '',
+          img: safeImg(x.image_url)
+        }))
+      };
+    }
+
+    let menuSig = { c: '', d: '', o: '' };
+
+    // تطبيق البيانات وإعادة رسم الأجزاء التي تغيّرت فقط
+    function applyMenu(data, force = false) {
+      const sig = {
+        c: JSON.stringify(data.categories),
+        d: JSON.stringify(data.dishes),
+        o: JSON.stringify(data.boxes)
+      };
+      const catsChanged = force || sig.c !== menuSig.c;
+      const dishesChanged = force || sig.d !== menuSig.d;
+      const boxesChanged = force || sig.o !== menuSig.o;
+      menuSig = sig;
+
+      CATEGORIES = data.categories;
+      DISHES = data.dishes;
+      OCCASION_BOXES = data.boxes;
+
+      if (selectedCategory && !CATEGORIES.some(c => c.id === selectedCategory)) selectedCategory = null;
+
+      if (catsChanged) renderCategories();
+      if ((catsChanged || dishesChanged) && menuExpanded) renderAllDishes(false);
+      if (boxesChanged) {
+        if (activeOccasionIndex > OCCASION_BOXES.length - 1) activeOccasionIndex = 0;
+        renderOccasionSlides();
+        updateActiveOccasionVisuals(activeOccasionIndex);
       }
-    ];
+    }
+
+    function showMenuLoading() {
+      document.getElementById('popularCategoriesGrid').innerHTML =
+        '<div class="col-span-3 text-center py-6 text-xs font-bold text-stone-500">جارٍ تحميل المنيو...</div>';
+      document.getElementById('secondaryCategoriesGrid').innerHTML = '';
+    }
+
+    function showMenuError() {
+      document.getElementById('popularCategoriesGrid').innerHTML = `
+        <div class="col-span-3 text-center py-6 space-y-3">
+          <p class="text-xs font-bold text-stone-600">تعذر تحميل المنيو، تحقق من الاتصال بالإنترنت</p>
+          <button type="button" onclick="startMenu()" class="px-4 py-2 rounded-xl bg-[#181412] text-white text-xs font-bold">إعادة المحاولة</button>
+        </div>`;
+    }
+
+    async function startMenu() {
+      showMenuLoading();
+      try {
+        applyMenu(await fetchMenu(), true);
+      } catch (err) {
+        console.error(err);
+        showMenuError();
+        return;
+      }
+      // تحديث تلقائي: عند العودة للصفحة وكل دقيقة ونصف (بدون إعادة تحميل)
+      if (!window.__menuRefreshStarted) {
+        window.__menuRefreshStarted = true;
+        const silentRefresh = async () => {
+          if (document.hidden) return;
+          try { applyMenu(await fetchMenu()); } catch (e) { console.error(e); }
+        };
+        document.addEventListener('visibilitychange', silentRefresh);
+        setInterval(silentRefresh, 90000);
+      }
+    }
 
     // State
     let selectedCategory = null;
@@ -905,8 +874,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
-      renderCategories();
       initOccasionsLanding();
+      startMenu();
 
       setTimeout(() => {
         const banner = document.getElementById('headerWelcomeBanner');
@@ -1056,7 +1025,7 @@
           <div class="relative h-64 sm:h-72 w-full overflow-hidden">
             <img
               src="${box.img}"
-              alt="${box.name}"
+              alt="${esc(box.name)}"
               class="w-full h-full object-cover object-center"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-[#181210]/85 via-black/15 to-transparent"></div>
@@ -1064,7 +1033,7 @@
             <!-- شارة البوكس -->
             <div class="absolute top-3 right-3 flex items-center gap-1.5">
               <span class="px-2.5 py-1 rounded-full bg-[#FF4D00] text-white text-[11px] font-black shadow-md">
-                ${box.badge}
+                ${esc(box.badge)}
               </span>
             </div>
 
@@ -1072,10 +1041,10 @@
             <div class="absolute bottom-3 inset-x-3 flex items-end justify-between gap-2">
               <div class="text-right">
                 <span class="inline-block text-[10px] font-bold text-amber-200 bg-black/50 backdrop-blur-md px-2 py-0.5 rounded-md mb-1">
-                  ${box.serves}
+                  ${esc(box.serves)}
                 </span>
                 <h3 class="text-base sm:text-lg font-black text-white leading-snug drop-shadow">
-                  ${box.name}
+                  ${esc(box.name)}
                 </h3>
               </div>
               <span class="px-2.5 py-1 rounded-xl bg-white text-[#181412] text-xs sm:text-sm font-black shrink-0 shadow">
@@ -1211,7 +1180,7 @@
           >
             <img
               src="${cat.img}"
-              alt="${cat.name}"
+              alt="${esc(cat.name)}"
               class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             />
             <div class="absolute inset-0 transition-all duration-300 ${
@@ -1222,7 +1191,7 @@
               <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center shrink-0">
                 <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
               </span>
-              <span class="text-xs sm:text-sm font-black text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">${cat.name}</span>
+              <span class="text-xs sm:text-sm font-black text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">${esc(cat.name)}</span>
             </div>
           </button>
         `;
@@ -1242,7 +1211,7 @@
           >
             <img
               src="${cat.img}"
-              alt="${cat.name}"
+              alt="${esc(cat.name)}"
               class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             />
             <div class="absolute inset-0 transition-all duration-300 ${
@@ -1252,7 +1221,7 @@
             <span class="relative z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-white flex items-center justify-center shrink-0">
               <i data-lucide="${cat.icon}" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </span>
-            <span class="relative z-10 text-xs sm:text-sm font-black text-white leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]">${cat.name}</span>
+            <span class="relative z-10 text-xs sm:text-sm font-black text-white leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]">${esc(cat.name)}</span>
           </button>
         `;
       }).join('');
@@ -1387,8 +1356,8 @@
                   <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
                 </span>
                 <div>
-                  <h4 class="text-base sm:text-lg font-black text-[#181412]">${cat.name}</h4>
-                  <p class="text-[11px] text-stone-500">${cat.desc}</p>
+                  <h4 class="text-base sm:text-lg font-black text-[#181412]">${esc(cat.name)}</h4>
+                  <p class="text-[11px] text-stone-500">${esc(cat.desc)}</p>
                 </div>
               </div>
               <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white border border-stone-200/80 text-stone-600">
@@ -1417,15 +1386,15 @@
         >
           <div class="flex items-start gap-3.5 flex-1">
             <div class="w-14 h-14 rounded-2xl bg-[#FFF6F0] border border-orange-100 flex items-center justify-center text-3xl shrink-0">
-              ${dish.emoji}
+              ${esc(dish.emoji)}
             </div>
             <div class="space-y-1 flex-1">
               <div class="flex flex-wrap items-center gap-1.5">
-                <h4 class="text-sm sm:text-base font-black text-[#181412]">${dish.name}</h4>
-                ${dish.subcat ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${dish.subcat}</span>` : ''}
-                ${dish.badge ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-orange-50 text-[#D93800] border border-orange-200/70">${dish.badge}</span>` : ''}
+                <h4 class="text-sm sm:text-base font-black text-[#181412]">${esc(dish.name)}</h4>
+                ${dish.subcat ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${esc(dish.subcat)}</span>` : ''}
+                ${dish.badge ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-orange-50 text-[#D93800] border border-orange-200/70">${esc(dish.badge)}</span>` : ''}
               </div>
-              <p class="text-xs text-stone-500 leading-relaxed line-clamp-2">${dish.desc}</p>
+              <p class="text-xs text-stone-500 leading-relaxed line-clamp-2">${esc(dish.desc)}</p>
               <div class="pt-1 flex items-center justify-between">
                 <span class="text-sm font-black text-[#FF4D00]">${formatIQD(dish.price)}</span>
                 <button
@@ -1622,9 +1591,9 @@
       container.innerHTML = cart.map((item, idx) => `
         <div class="p-3.5 rounded-2xl border border-stone-200/80 bg-white flex items-center justify-between gap-3">
           <div class="space-y-1">
-            <div class="text-xs sm:text-sm font-black text-[#181412]">${item.emoji} ${item.name}</div>
-            <div class="text-[11px] text-stone-500">${item.spice}${item.addons.length ? ' • ' + item.addons.join('، ') : ''}</div>
-            ${item.notes ? `<div class="text-[11px] text-[#D93800]">ملاحظة: ${item.notes}</div>` : ''}
+            <div class="text-xs sm:text-sm font-black text-[#181412]">${esc(item.emoji)} ${esc(item.name)}</div>
+            <div class="text-[11px] text-stone-500">${esc(item.spice)}${item.addons.length ? ' • ' + esc(item.addons.join('، ')) : ''}</div>
+            ${item.notes ? `<div class="text-[11px] text-[#D93800]">ملاحظة: ${esc(item.notes)}</div>` : ''}
             <div class="text-xs font-extrabold text-[#FF4D00]">${formatIQD(item.unitPrice * item.qty)}</div>
           </div>
           <div class="flex items-center gap-1.5 bg-stone-50 border border-stone-200 rounded-xl p-1">
