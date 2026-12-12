@@ -185,14 +185,14 @@
     }
 
     /* =========================================================
-       تنسيقات واجهة وكارتات بوكس المناسبات (خلفية برتقالية ضبابية متوسطة + كارتات بيضاء شفافة ناعمة)
+       تنسيقات واجهة وكارتات بوكس المناسبات
        ========================================================= */
     .occasions-orange-backdrop {
       background: linear-gradient(
         160deg,
-        rgba(255, 115, 45, 0.36) 0%,
-        rgba(255, 85, 15, 0.30) 50%,
-        rgba(255, 130, 60, 0.38) 100%
+        rgba(255, 115, 45, 0.38) 0%,
+        rgba(255, 85, 15, 0.32) 50%,
+        rgba(255, 130, 60, 0.40) 100%
       );
       backdrop-filter: blur(22px) saturate(145%);
       -webkit-backdrop-filter: blur(22px) saturate(145%);
@@ -206,90 +206,115 @@
       scrollbar-width: none;
     }
 
-    /* مسار التمرير الأفقي بدون حدود حادة في النهايات وبأداء سريع وسلس */
+    /* مسار التمرير السلس والسريع بدون تعليق في RTL */
     .occasions-track {
       display: flex;
       flex-direction: row;
       align-items: center;
       overflow-x: auto;
-      scroll-snap-type: x mandatory;
+      scroll-snap-type: x proximity;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
       padding-top: 1.5rem;
       padding-bottom: 1.25rem;
-      padding-inline: calc(50vw - 150px);
-      gap: 1.15rem;
+      padding-inline: calc(50vw - 148px);
+      gap: 1.1rem;
       width: 100%;
-      /* تلاشي ناعم للأطراف لإلغاء أي حدود حادة */
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
     }
     .occasions-track.is-smooth {
       scroll-behavior: smooth;
     }
 
-    /* كارت أبيض شفاف وناعم مع تسريع عتاد الجرافيكس لمنع التقطيع */
+    /* 1. كارت أبيض أكثر شفافية ونعومة */
     .occasion-slide {
       scroll-snap-align: center;
-      scroll-snap-stop: always;
-      flex: 0 0 300px;
-      width: 300px;
-      min-width: 300px;
-      max-width: 300px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      scroll-snap-stop: normal;
+      flex: 0 0 296px;
+      width: 296px;
+      min-width: 296px;
+      max-width: 296px;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       box-shadow:
-        0 14px 32px -10px rgba(24, 20, 18, 0.10),
-        0 4px 12px -4px rgba(255, 77, 0, 0.08);
+        0 12px 28px -10px rgba(24, 20, 18, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.7);
       will-change: transform, opacity;
-      transform: translate3d(0, 10px, 0) scale(0.92);
-      opacity: 0.68;
+      transform: translate3d(0, 8px, 0) scale(0.93);
+      opacity: 0.72;
       transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.32s ease,
-        background-color 0.32s ease,
-        box-shadow 0.32s ease,
-        border-color 0.32s ease;
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.26s ease,
+        background-color 0.26s ease,
+        box-shadow 0.26s ease,
+        border-color 0.26s ease;
     }
     @media (min-width: 640px) {
       .occasions-track {
-        padding-inline: calc(50% - 175px);
+        padding-inline: calc(50% - 172px);
       }
       .occasion-slide {
-        flex: 0 0 350px;
-        width: 350px;
-        min-width: 350px;
-        max-width: 350px;
+        flex: 0 0 344px;
+        width: 344px;
+        min-width: 344px;
+        max-width: 344px;
       }
     }
-    /* البطاقة المختارة ترتفع للأعلى وتظهر بكامل وضوحها */
     .occasion-slide.is-active {
-      transform: translate3d(0, -10px, 0) scale(1.02);
+      transform: translate3d(0, -8px, 0) scale(1.02);
       opacity: 1;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.86);
-      border-color: rgba(255, 255, 255, 0.98);
+      background: rgba(255, 255, 255, 0.58);
+      border-color: rgba(255, 255, 255, 0.92);
       box-shadow:
-        0 22px 42px -12px rgba(217, 56, 0, 0.22),
-        0 10px 24px -6px rgba(24, 20, 18, 0.08);
+        0 20px 38px -12px rgba(217, 56, 0, 0.18),
+        0 8px 20px -6px rgba(24, 20, 18, 0.06),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
     }
 
-    /* زر إضافة البوكس بالبرتقالي الشفاف */
-    .btn-orange-glass {
-      background: rgba(255, 77, 0, 0.14);
-      border: 1.5px solid rgba(255, 77, 0, 0.38);
-      color: #D93800;
-      box-shadow: 0 6px 16px -6px rgba(255, 77, 0, 0.22);
+    /* 2. زر إضافة البوكس اللامع والمشع */
+    @keyframes buttonShineSweep {
+      0% { transform: translateX(140%) skewX(-22deg); }
+      55%, 100% { transform: translateX(-220%) skewX(-22deg); }
     }
-    .btn-orange-glass:hover {
-      background: rgba(255, 77, 0, 0.22);
-      border-color: rgba(255, 77, 0, 0.62);
+    .btn-orange-glow {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FF7426 0%, #FF4D00 52%, #E03A00 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #FFFFFF;
+      box-shadow:
+        0 0 22px rgba(255, 77, 0, 0.58),
+        0 8px 20px -6px rgba(255, 77, 0, 0.72),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-orange-glow::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: buttonShineSweep 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .btn-orange-glow:hover {
+      box-shadow:
+        0 0 28px rgba(255, 95, 25, 0.75),
+        0 10px 24px -5px rgba(255, 77, 0, 0.85),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.85);
     }
 
-    /* مربع إدخال عدد البوكسات يدوياً */
+    /* مربع إدخال عدد البوكسات */
     .qty-input-box {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(255, 77, 0, 0.32);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 6px 16px -6px rgba(255, 77, 0, 0.14);
     }
     .qty-number-field::-webkit-outer-spin-button,
@@ -563,16 +588,16 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- واجهة الهبوط المنفصلة: بوكس المناسبات (برتقالية ضبابية متوسطة + كارتات بيضاء شفافة ناعمة) -->
+  <!-- واجهة الهبوط المنفصلة: بوكس المناسبات -->
   <!-- ========================================================= -->
   <div id="occasionsLandingView" class="fixed inset-0 z-50 hidden flex-col occasions-orange-backdrop text-[#181412] overflow-y-auto animate-in">
-    <!-- شريط علوي أبيض شفاف ناعم بأطراف منحنية -->
+    <!-- شريط علوي شفاف ناعم بأطراف منحنية -->
     <div class="sticky top-0 z-30 pt-3 px-3 sm:px-4">
-      <div class="max-w-3xl mx-auto bg-white/80 backdrop-blur-xl border border-white/90 shadow-lg shadow-orange-900/10 rounded-2xl px-3 h-12 flex items-center justify-between gap-2">
+      <div class="max-w-3xl mx-auto bg-white/65 backdrop-blur-xl border border-white/80 shadow-lg shadow-orange-900/10 rounded-2xl px-3 h-12 flex items-center justify-between gap-2">
         <button
           id="closeOccasionsBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-orange-50 border border-stone-200/70 text-[11px] font-extrabold text-[#181412] transition shrink-0 shadow-sm"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-white/80 text-[11px] font-extrabold text-[#181412] transition shrink-0 shadow-sm"
         >
           <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#FF4D00]"></i>
           <span>العودة للمنيو</span>
@@ -588,7 +613,7 @@
         <button
           id="occasionsOpenCartBtn"
           type="button"
-          class="relative w-8 h-8 rounded-xl bg-white/90 hover:bg-[#FF4D00] border border-stone-200/70 text-[#181412] hover:text-white flex items-center justify-center transition shrink-0 shadow-sm"
+          class="relative w-8 h-8 rounded-xl bg-white/80 hover:bg-[#FF4D00] border border-white/80 text-[#181412] hover:text-white flex items-center justify-center transition shrink-0 shadow-sm"
           title="سلة الطلبات"
         >
           <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
@@ -606,7 +631,7 @@
           id="occPrevBtn"
           type="button"
           aria-label="البوكس السابق"
-          class="flex items-center justify-center w-10 h-10 rounded-full bg-white/85 hover:bg-[#FF4D00] border border-white text-[#181412] hover:text-white shadow-lg shadow-orange-900/10 absolute right-2.5 sm:right-6 top-1/2 -translate-y-1/2 z-30 transition"
+          class="flex items-center justify-center w-10 h-10 rounded-full bg-white/75 hover:bg-[#FF4D00] border border-white/90 text-[#181412] hover:text-white shadow-lg shadow-orange-900/10 absolute right-2.5 sm:right-6 top-1/2 -translate-y-1/2 z-30 transition"
         >
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
@@ -621,7 +646,7 @@
           id="occNextBtn"
           type="button"
           aria-label="البوكس التالي"
-          class="flex items-center justify-center w-10 h-10 rounded-full bg-white/85 hover:bg-[#FF4D00] border border-white text-[#181412] hover:text-white shadow-lg shadow-orange-900/10 absolute left-2.5 sm:left-6 top-1/2 -translate-y-1/2 z-30 transition"
+          class="flex items-center justify-center w-10 h-10 rounded-full bg-white/75 hover:bg-[#FF4D00] border border-white/90 text-[#181412] hover:text-white shadow-lg shadow-orange-900/10 absolute left-2.5 sm:left-6 top-1/2 -translate-y-1/2 z-30 transition"
         >
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
@@ -974,7 +999,7 @@
     });
 
     // =========================================================
-    // منطق واجهة الهبوط المنفصلة: بوكس المناسبات (محسّن للأداء السلس)
+    // منطق واجهة الهبوط المنفصلة: بوكس المناسبات
     // =========================================================
     function initOccasionsLanding() {
       const landingView = document.getElementById('occasionsLandingView');
@@ -1028,39 +1053,38 @@
         scrollToOccasionSlide(target, true);
       });
 
-      // إيقاف التمرير الناعم البرمجي أثناء اللمس لمنع التقطيع والتأخير
+      // إيقاف smooth أثناء لمس الشاشة حتى تكون الحركة فورية بدون أي تأخير
       track.addEventListener('touchstart', () => {
         track.classList.remove('is-smooth');
       }, { passive: true });
 
-      let ticking = false;
+      // حساب البطاقة الأقرب للمركز بسرعة عالية
+      let scrollTimer = null;
       track.addEventListener('scroll', () => {
-        if (!ticking) {
-          window.requestAnimationFrame(() => {
-            const slides = track.querySelectorAll('.occasion-slide');
-            if (slides.length > 0) {
-              const trackCenter = track.getBoundingClientRect().left + track.offsetWidth / 2;
-              let closestIdx = 0;
-              let minDist = Infinity;
+        if (scrollTimer) return;
+        scrollTimer = requestAnimationFrame(() => {
+          scrollTimer = null;
+          const slides = track.children;
+          if (!slides || slides.length === 0) return;
 
-              for (let i = 0; i < slides.length; i++) {
-                const rect = slides[i].getBoundingClientRect();
-                const dist = Math.abs(trackCenter - (rect.left + rect.width / 2));
-                if (dist < minDist) {
-                  minDist = dist;
-                  closestIdx = i;
-                }
-              }
+          const trackCenter = track.getBoundingClientRect().left + (track.clientWidth * 0.5);
+          let closestIdx = activeOccasionIndex;
+          let minDist = Infinity;
 
-              if (closestIdx !== activeOccasionIndex) {
-                activeOccasionIndex = closestIdx;
-                updateActiveOccasionVisuals(activeOccasionIndex);
-              }
+          for (let i = 0; i < slides.length; i++) {
+            const rect = slides[i].getBoundingClientRect();
+            const dist = Math.abs(trackCenter - (rect.left + rect.width * 0.5));
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = i;
             }
-            ticking = false;
-          });
-          ticking = true;
-        }
+          }
+
+          if (closestIdx !== activeOccasionIndex) {
+            activeOccasionIndex = closestIdx;
+            updateActiveOccasionVisuals(activeOccasionIndex);
+          }
+        });
       }, { passive: true });
     }
 
@@ -1078,9 +1102,9 @@
           onclick="scrollToOccasionSlide(${idx}, true)"
           class="occasion-slide relative rounded-3xl overflow-hidden cursor-pointer select-none flex flex-col ${idx === 0 ? 'is-active' : ''}"
         >
-          <!-- حاوية الصورة بأبعاد 4:3 كاملة بدون شارات علوية أو سفلية -->
+          <!-- حاوية الصورة شفافة وناعمة بأبعاد 4:3 -->
           <div class="p-2.5 pb-0">
-            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white/75 border border-white/90">
+            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white/35 border border-white/65">
               <img
                 src="${box.img}"
                 alt="${esc(box.name)}"
@@ -1091,49 +1115,49 @@
             </div>
           </div>
 
-          <!-- الكارت السفلي لمواصفات ومحتويات البوكس + زر الإضافة / إدخال العدد يدوياً -->
+          <!-- الكارت السفلي الشفاف لمواصفات ومحتويات البوكس + زر الإضافة اللامع -->
           <div class="p-3.5 pt-3 flex-1 flex flex-col justify-between space-y-3">
             <!-- العنوان والسعر -->
             <div class="flex items-start justify-between gap-2">
               <h3 class="text-base sm:text-lg font-black text-[#181412] leading-snug">
                 ${esc(box.name)}
               </h3>
-              <span class="px-2.5 py-1 rounded-xl bg-white/90 border border-orange-100 text-[#FF4D00] text-xs sm:text-sm font-black shrink-0 shadow-sm">
+              <span class="px-2.5 py-1 rounded-xl bg-white/75 border border-white/85 text-[#FF4D00] text-xs sm:text-sm font-black shrink-0 shadow-sm">
                 ${formatIQD(box.price)}
               </span>
             </div>
 
-            <!-- بطاقة مواصفات ومحتويات البوكس بدون أيقونة النجمة -->
-            <div class="rounded-2xl bg-white/75 border border-white/90 p-2.5 text-right space-y-1">
+            <!-- بطاقة مواصفات ومحتويات البوكس الشفافة -->
+            <div class="rounded-2xl bg-white/45 border border-white/70 p-2.5 text-right space-y-1">
               <div class="text-[11px] font-black text-[#D93800]">
                 محتويات ومواصفات البوكس:
               </div>
-              <p class="text-xs text-stone-700 font-semibold leading-relaxed">
+              <p class="text-xs text-stone-800 font-semibold leading-relaxed">
                 ${box.desc ? esc(box.desc) : 'تشكيلة فاخرة متكاملة محضّرة بعناية للمناسبات والجمعات.'}
               </p>
             </div>
 
-            <!-- منطقة التفاعل السفلية: زر إضافة يتحول إلى حقل كتابة عدد البوكسات -->
+            <!-- منطقة التفاعل السفلية -->
             <div onclick="event.stopPropagation()">
-              <!-- 1. زر إضافة البوكس بالبرتقالي الشفاف -->
+              <!-- 1. زر إضافة البوكس اللامع والمشع -->
               <button
                 id="occ-add-btn-${box.id}"
                 type="button"
                 onclick="activateOccasionBox('${box.id}')"
-                class="${currentQty > 0 ? 'hidden' : 'flex'} w-full btn-orange-glass active:scale-[0.98] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-black items-center justify-center gap-2 transition"
+                class="${currentQty > 0 ? 'hidden' : 'flex'} w-full btn-orange-glow active:scale-[0.97] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-black items-center justify-center gap-2"
               >
-                <i data-lucide="plus-circle" class="w-4 h-4 text-[#FF4D00]"></i>
+                <i data-lucide="plus-circle" class="w-4 h-4 text-white"></i>
                 <span>أضف إلى القائمة</span>
               </button>
 
-              <!-- 2. حقل كتابة عدد البوكسات يدوياً مع أزرار + و - -->
+              <!-- 2. حقل عدد البوكسات بدون فتح الكيبورد تلقائياً -->
               <div
                 id="occ-qty-box-${box.id}"
                 class="${currentQty > 0 ? 'flex' : 'hidden'} qty-input-box rounded-2xl p-2 items-center justify-between gap-2 animate-in"
               >
                 <label for="occ-input-${box.id}" class="text-right pr-1 cursor-pointer">
                   <span class="block text-xs font-black text-[#181412]">عدد البوكسات</span>
-                  <span class="block text-[10px] font-bold text-stone-500">اكتب العدد المطلوب</span>
+                  <span class="block text-[10px] font-bold text-stone-600">اكتب العدد المطلوب</span>
                 </label>
 
                 <div class="flex items-center gap-1.5">
@@ -1141,7 +1165,7 @@
                     type="button"
                     onclick="stepOccasionQty('${box.id}', -1)"
                     title="إنقاص العدد"
-                    class="w-9 h-9 rounded-xl bg-white hover:bg-orange-50 border border-stone-200/80 text-stone-700 hover:text-[#FF4D00] font-black text-base flex items-center justify-center shadow-sm transition"
+                    class="w-9 h-9 rounded-xl bg-white/85 hover:bg-white border border-white text-stone-700 hover:text-[#FF4D00] font-black text-base flex items-center justify-center shadow-sm transition"
                   >-</button>
 
                   <input
@@ -1153,14 +1177,14 @@
                     value="${currentQty > 0 ? currentQty : 1}"
                     oninput="onOccasionQtyInput('${box.id}', this.value)"
                     onchange="onOccasionQtyBlur('${box.id}', this.value)"
-                    class="qty-number-field w-14 h-9 rounded-xl bg-white border border-orange-300/80 text-center text-sm font-black text-[#FF4D00] focus:outline-none focus:border-[#FF4D00] focus:ring-2 focus:ring-orange-500/20"
+                    class="qty-number-field w-14 h-9 rounded-xl bg-white/90 border border-orange-300/80 text-center text-sm font-black text-[#FF4D00] focus:outline-none focus:border-[#FF4D00] focus:ring-2 focus:ring-orange-500/20"
                   />
 
                   <button
                     type="button"
                     onclick="stepOccasionQty('${box.id}', 1)"
                     title="زيادة العدد"
-                    class="w-9 h-9 rounded-xl btn-orange-glass font-black text-base flex items-center justify-center transition"
+                    class="w-9 h-9 rounded-xl btn-orange-glow font-black text-base flex items-center justify-center transition"
                   >+</button>
                 </div>
               </div>
@@ -1186,21 +1210,15 @@
       updateActiveOccasionVisuals(0);
     }
 
-    // تفعيل البوكس لأول مرة وإظهار حقل كتابة العدد والتركيز عليه
+    // 3. تفعيل البوكس بدون فتح الكيبورد تلقائياً
     function activateOccasionBox(boxId) {
-      setOccasionBoxQty(boxId, 1);
-      const inputEl = document.getElementById(`occ-input-${boxId}`);
-      if (inputEl) {
-        inputEl.focus();
-        inputEl.select();
-      }
+      setOccasionBoxQty(boxId, 1, true);
       const box = OCCASION_BOXES.find(b => b.id === boxId);
       if (box) {
-        showToast(`تمت إضافة "${box.name}" — اكتب العدد المطلوب ✓`);
+        showToast(`تمت إضافة "${box.name}" إلى القائمة ✓`);
       }
     }
 
-    // التحديث الفوري أثناء كتابة الزبون للرقم
     function onOccasionQtyInput(boxId, rawVal) {
       if (rawVal === '') return;
       const parsed = parseInt(rawVal, 10);
@@ -1209,7 +1227,6 @@
       }
     }
 
-    // التحقق عند مغادرة الحقل (إذا مسح الرقم أو كتب 0 يُلغى البوكس)
     function onOccasionQtyBlur(boxId, rawVal) {
       const parsed = parseInt(rawVal, 10);
       if (isNaN(parsed) || parsed < 1) {
@@ -1219,7 +1236,6 @@
       }
     }
 
-    // تغيير العدد عبر أزرار + و -
     function stepOccasionQty(boxId, delta) {
       const existing = cart.find(item => item.occasionId === boxId);
       const currentQty = existing ? existing.qty : 1;
@@ -1232,7 +1248,6 @@
       }
     }
 
-    // ضبط كمية البوكس في السلة وتحديث الواجهة
     function setOccasionBoxQty(boxId, qty, updateInputVal = true) {
       const box = OCCASION_BOXES.find(b => b.id === boxId);
       if (!box) return;
@@ -1293,9 +1308,10 @@
       });
     }
 
+    // 4. انتقال فوري وسلس بين البطاقات
     function scrollToOccasionSlide(index, smooth = true) {
       const track = document.getElementById('occasionsCarouselTrack');
-      const slides = track.querySelectorAll('.occasion-slide');
+      const slides = track.children;
       const targetSlide = slides[index];
       if (!targetSlide) return;
 
@@ -1307,9 +1323,7 @@
 
       const trackRect = track.getBoundingClientRect();
       const slideRect = targetSlide.getBoundingClientRect();
-      const trackCenter = trackRect.left + trackRect.width / 2;
-      const slideCenter = slideRect.left + slideRect.width / 2;
-      const delta = slideCenter - trackCenter;
+      const delta = (slideRect.left + slideRect.width * 0.5) - (trackRect.left + trackRect.width * 0.5);
 
       track.scrollLeft += delta;
 
@@ -1318,18 +1332,19 @@
     }
 
     function updateActiveOccasionVisuals(activeIdx) {
-      const slides = document.querySelectorAll('#occasionsCarouselTrack .occasion-slide');
+      const track = document.getElementById('occasionsCarouselTrack');
+      const slides = track ? track.children : [];
       const dots = document.querySelectorAll('#occasionsDots .occ-dot');
       const prevBtn = document.getElementById('occPrevBtn');
       const nextBtn = document.getElementById('occNextBtn');
 
-      slides.forEach((slide, idx) => {
-        if (idx === activeIdx) {
-          slide.classList.add('is-active');
+      for (let i = 0; i < slides.length; i++) {
+        if (i === activeIdx) {
+          slides[i].classList.add('is-active');
         } else {
-          slide.classList.remove('is-active');
+          slides[i].classList.remove('is-active');
         }
-      });
+      }
 
       dots.forEach((dot, idx) => {
         dot.className = idx === activeIdx
